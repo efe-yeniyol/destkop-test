@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop Test</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="show.css">
+</head>
+<body class="show">
+
+<!-- Persistent HUD: the status dot lives in the top-left corner the whole time -->
+<div class="hud" id="hud">
+  <div class="hud-left"><span class="hud-dot" id="hud-dot"></span><span class="hud-label" id="hud-label">Desktop Test</span></div>
+  <div class="hud-right"><span class="hud-step" id="hud-step"></span><button class="hud-exit" id="hud-exit" title="Exit">✕</button></div>
+</div>
+
+<div class="stage" id="stage">
+
+  <!-- INTRO -->
+  <section class="scene" id="sc-intro">
+    <div class="ix-grid"></div>
+    <div class="ix-aurora" id="ix-aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+    <div class="ix-orb" id="ix-orb"><div class="orb-core"></div><div class="orb-ring r1"></div><div class="orb-ring r2"></div><div class="orb-ring r3"></div></div>
+    <div class="ix-line" id="ix-line"></div>
+    <div class="intro-dot" id="intro-dot"></div>
+    <div class="ix-center" id="ix-center">
+      <div class="ix-eyebrow" id="ix-eyebrow">HARDWARE DIAGNOSTICS</div>
+      <h1 class="ix-title" id="ix-title" aria-label="Desktop Test"></h1>
+      <p class="ix-sub" id="ix-sub">A complete, in-depth examination of this computer: processor, memory, storage, graphics, display, sound, camera, input and ports.</p>
+      <div class="ix-stats" id="ix-stats">
+        <div><b data-n="18">0</b><span>automated checks</span></div>
+        <div><b data-n="12">0</b><span>guided tests</span></div>
+        <div><b data-n="30">0</b><span>measurements total</span></div>
+      </div>
+    </div>
+    <div class="ix-console" id="ix-console"></div>
+    <div class="ix-ready" id="ix-ready"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="p" id="ix-ring" cx="22" cy="22" r="19"/></svg><span id="ix-ready-t">Initializing</span></div>
+    <div class="ix-grain"></div>
+  </section>
+
+  <!-- SYSTEM SCAN -->
+  <section class="scene" id="sc-scan">
+    <canvas class="viz" id="viz"></canvas>
+    <div class="tele" id="tele">
+      <div class="tc" id="tc-cpu"><span class="tl">CPU LOAD</span><span class="tv"><b>--</b><em>%</em></span><canvas class="spark"></canvas></div>
+      <div class="tc" id="tc-clk"><span class="tl">CLOCK</span><span class="tv"><b>--</b><em>GHz</em></span><canvas class="spark"></canvas></div>
+      <div class="tc" id="tc-tmp"><span class="tl">TEMPERATURE</span><span class="tv"><b>--</b><em>°C</em></span><canvas class="spark"></canvas></div>
+      <div class="tc" id="tc-mem"><span class="tl">MEMORY</span><span class="tv"><b>--</b><em>GB</em></span><canvas class="spark"></canvas></div>
+      <div class="tc" id="tc-net"><span class="tl">NETWORK</span><span class="tv"><b>--</b><em>Mbps</em></span><canvas class="spark"></canvas></div>
+      <div class="tc" id="tc-time"><span class="tl">ELAPSED</span><span class="tv"><b>00:00</b><em></em></span></div>
+    </div>
+    <div class="scan-layout">
+      <div class="scan-main">
+        <div class="scan-count" id="scan-count">&nbsp;</div>
+        <h1 class="scan-title" id="scan-title">Starting</h1>
+        <p class="scan-sub" id="scan-sub">Waiting for permission to access hardware…</p>
+        <div class="scan-live" id="scan-live"><span class="num" id="live-num"></span><span class="unit" id="live-unit"></span><div class="phase" id="live-phase"></div></div>
+        <div class="scan-result" id="scan-result"></div>
+        <div class="scan-notice" id="scan-notice" hidden></div>
+        <button class="scan-skip" id="scan-skip" hidden>Taking longer than usual · Skip this test</button>
+      </div>
+      <div class="scan-side">
+        <div class="viz-box" id="viz-box"></div>
+        <div class="logterm" id="logterm"><div class="lt-head"><span><i></i>ENGINE LOG</span><span id="lt-count"></span></div><div class="lt-body" id="lt-body"></div></div>
+      </div>
+    </div>
+    <ul class="scan-feed" id="scan-feed"></ul>
+    <div class="scan-bar"><i id="scan-bar"></i></div>
+  </section>
+
+  <!-- DISPLAY -->
+  <section class="scene" id="sc-display">
+    <div class="color-field" id="color-field"></div>
+    <canvas class="motion" id="motion" hidden></canvas>
+    <div class="color-label" id="color-label"><b></b><span></span></div>
+    <div class="color-count" id="color-count"></div>
+    <div class="sweep" id="sweep"></div>
+  </section>
+
+  <!-- GPU STRESS -->
+  <section class="scene" id="sc-gpu">
+    <canvas class="gpu-canvas" id="gpu-canvas"></canvas>
+    <div class="gpu-panel">
+      <div class="gpu-title">Graphics stress test</div>
+      <div class="gpu-fps"><b id="gpu-fps">0</b><span>fps</span></div>
+      <div class="gpu-meta" id="gpu-meta"></div>
+      <div class="gpu-bar"><i id="gpu-bar"></i></div>
+    </div>
+    <div class="gpu-center" id="gpu-center"><b></b><span></span></div>
+  </section>
+
+  <!-- SOUND -->
+  <section class="scene" id="sc-sound">
+    <div class="half left" id="half-l"><div class="glow"></div><b>LEFT</b></div>
+    <div class="half right" id="half-r"><div class="glow"></div><b>RIGHT</b></div>
+    <canvas class="spectrum" id="spectrum"></canvas>
+    <div class="sound-center" id="sound-center"><div class="freq" id="freq"></div><div class="freq-cap" id="freq-cap"></div></div>
+  </section>
+
+  <!-- MICROPHONE -->
+  <section class="scene" id="sc-mic">
+    <canvas class="mic-ring" id="mic-ring"></canvas>
+    <div class="orb" id="orb"></div>
+    <div class="mic-text"><div class="mic-big" id="mic-big">Say something</div><div class="mic-small" id="mic-small"></div></div>
+  </section>
+
+  <!-- CAMERA -->
+  <section class="scene" id="sc-camera">
+    <video class="cam-full" id="cam-video" autoplay playsinline muted></video>
+    <div class="cam-text"><div class="mic-big" id="cam-big">Camera</div><div class="mic-small" id="cam-small"></div></div>
+  </section>
+
+  <!-- KEYBOARD & MOUSE -->
+  <section class="scene" id="sc-keys">
+    <div class="keys-wrap">
+      <div class="keys-head"><h2>Press every key</h2><p>Each key lights up when it is detected. Then click left, middle and right, and scroll inside the mouse area.</p></div>
+      <div class="kbd dark" id="kbd"></div>
+      <div class="keys-foot">
+        <div class="kstat"><b id="kb-count">0</b><span>Keys detected</span></div>
+        <div class="kstat"><b id="kb-last">—</b><span>Last key</span></div>
+        <div class="kstat"><b id="ms-count">0/4</b><span>Mouse inputs</span></div>
+        <div class="kstat"><b id="kb-roll">0</b><span>Keys held at once</span></div>
+        <div class="mouse-pad dark" id="mouse-pad"><div class="mouse"><span class="mb l"></span><span class="mb r"></span><span class="wheel"></span></div><span>Click and scroll here</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDED (volume, tones) -->
+  <section class="scene" id="sc-guided">
+    <div class="guided">
+      <div class="g-count" id="g-count"></div>
+      <h1 class="g-title" id="g-title"></h1>
+      <p class="g-sub" id="g-sub"></p>
+      <div class="g-visual" id="g-visual"></div>
+      <div class="ask-opts g-opts" id="g-opts"></div>
+      <div class="ask-extra g-extra" id="g-extra"></div>
+    </div>
+  </section>
+
+  <!-- TOUCH / SCREEN COVERAGE -->
+  <section class="scene" id="sc-touch">
+    <canvas class="touch-canvas" id="touch-canvas"></canvas>
+    <div class="touch-panel" id="touch-panel">
+      <div class="tp-pct"><b id="touch-pct">0</b><span>%</span></div>
+      <div class="tp-text"><b id="touch-title">Touch every part of the screen</b><span id="touch-sub"></span></div>
+      <div class="tp-actions" id="touch-actions"></div>
+    </div>
+  </section>
+
+  <!-- USB PORTS -->
+  <section class="scene" id="sc-usb">
+    <div class="usb-wrap">
+      <h2>USB ports</h2>
+      <p>Plug a device such as a flash drive, mouse or keyboard into each USB port, one at a time. A port lights up as soon as the device is detected. Keep the Desktop Test drive connected.</p>
+      <div class="ports" id="ports"></div>
+      <div class="usb-log" id="usb-log">Waiting for a device…</div>
+      <div class="ask-opts keys-actions" id="usb-actions"></div>
+    </div>
+  </section>
+
+  <!-- FINALE -->
+  <section class="scene" id="sc-finale">
+    <div class="finale">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 220 220"><circle class="ring-bg" cx="110" cy="110" r="96"/><circle class="ring-fg" id="ring-fg" cx="110" cy="110" r="96"/></svg>
+        <div class="ring-num"><b id="ring-num">0</b><span>Health score</span></div>
+      </div>
+      <h1 class="finale-title" id="finale-title">Analyzing results</h1>
+      <p class="finale-sub" id="finale-sub"></p>
+      <div class="chips" id="chips"></div>
+      <button class="btn big light" id="btn-report" hidden>View full report</button>
+    </div>
+  </section>
+
+  <!-- Question overlay used by the guided tests -->
+  <div class="ask" id="ask" hidden>
+    <div class="ask-card">
+      <div class="ask-title" id="ask-title"></div>
+      <div class="ask-sub" id="ask-sub"></div>
+      <div class="ask-opts" id="ask-opts"></div>
+      <div class="ask-extra" id="ask-extra"></div>
+    </div>
+  </div>
+</div>
+
+<div class="reveal" id="reveal"></div>
+
+<!-- REPORT (light) -->
+<main class="report-main" id="report-main">
+  <section class="screen" id="screen-report">
+    <div class="report-actions">
+      <div class="save-status" id="save-status">Saving report…</div>
+      <div class="actions">
+        <button class="btn ghost" id="btn-folder">Open reports folder</button>
+        <button class="btn ghost" id="btn-pdf">Save as PDF</button>
+        <button class="btn primary" id="btn-finish">Finish</button>
+      </div>
+    </div>
+    <div id="report"></div>
+  </section>
+  <section class="screen" id="screen-bye">
+    <div class="hero center">
+      <p class="eyebrow">Complete</p>
+      <h1>You can remove the drive.</h1>
+      <p class="lede">The report has been saved to the Reports folder on the USB drive. Temporary files were removed from this computer.</p>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+<script src="show.js"></script>
+</body>
+</html>

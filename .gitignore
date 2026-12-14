@@ -1,0 +1,6 @@
+# Generated reports stay on the drive, not in the repository
+Reports/*
+!Reports/.gitkeep
+.DS_Store
+._*
+Thumbs.db

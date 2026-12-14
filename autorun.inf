@@ -1,0 +1,5 @@
+[autorun]
+label=Destkoptest
+icon=app\icon.ico
+action=Start Desktop Test
+open=Start Test.cmd
